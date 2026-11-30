@@ -22,11 +22,11 @@ void BFS(int graph[MAX][MAX], int V, int start){
     distance[start] = 0;
     
     int Q[MAX];
-    int front = 0, rare = 0;
+    int front = 0, rear = 0;
     
-    Q[rare++] = start;
+    Q[rear++] = start;
     
-    while(front < rare){
+    while(front < rear){
         int u = Q[front++];
         cout << u << " ";
         for(int v=0 ; v<V ; v++){
@@ -34,7 +34,7 @@ void BFS(int graph[MAX][MAX], int V, int start){
                 color[v] = GRAY;
                 distance[v] = distance[u] + 1;
                 parant[v] = u;
-                Q[rare++] = v;
+                Q[rear++] = v;
             }
         }
         color[u] = BLACK;
